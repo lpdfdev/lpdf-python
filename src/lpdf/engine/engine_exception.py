@@ -4,7 +4,7 @@ def engine_crashed(work: str) -> str:
     what, files = {"stamp": ("stamp", "the PDF"), "split": ("split", "the PDF"), "merge": ("merge", "the PDFs")}.get(
         work, ("render", "the document"))
     return (f"The engine crashed during the {what}. This is a bug in Lpdf, or the {what} ran out of memory before its "
-            f"cap stopped it: please report it with {files} at https://github.com/lpdfio/lpdf/issues.")
+            f"cap stopped it: please report it with {files} at https://github.com/lpdfdev/lpdf/issues.")
 
 
 class EngineException(Exception):

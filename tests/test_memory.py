@@ -17,7 +17,7 @@ CAP_ERROR = "the render needs more memory than its cap of "
 DEPTH_ERROR = "is nested 101 levels deep, past the limit of 100"
 ENGINE_CRASHED = (
     "The engine crashed during the render. This is a bug in Lpdf, or the render ran out of memory before its cap "
-    "stopped it: please report it with the document at https://github.com/lpdfio/lpdf/issues."
+    "stopped it: please report it with the document at https://github.com/lpdfdev/lpdf/issues."
 )
 
 
@@ -150,7 +150,7 @@ def test_a_split_a_merge_and_a_stamp_that_crash_name_their_work_and_ask_for_thei
             run()
         assert str(crashed.value) == (
             f"The engine crashed during the {work}. This is a bug in Lpdf, or the {work} ran out of memory before its "
-            f"cap stopped it: please report it with {files} at https://github.com/lpdfio/lpdf/issues."
+            f"cap stopped it: please report it with {files} at https://github.com/lpdfdev/lpdf/issues."
         )
 
 
