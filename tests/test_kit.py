@@ -40,7 +40,7 @@ def test_container_types():
     ]:
         d = getattr(L, method)().to_dict()
         assert d["type"] == name
-    assert L.link(LinkAttr(href="https://lpdf.io")).to_dict()["type"] == "link"
+    assert L.link(LinkAttr(href="https://lpdf.dev")).to_dict()["type"] == "link"
 
 
 def test_text_with_string_children():

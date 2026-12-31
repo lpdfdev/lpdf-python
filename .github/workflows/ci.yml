@@ -29,7 +29,7 @@ jobs:
       # ── Download WASI binary from core release ───────────────────────────────
       # The newest core release, pre-releases included. `main` is built against the engine it will
       # ship with, and between a core RC and its final release that engine is the RC: an SDK API change
-      # lands with the core release that carries it (Lpdf-devcycle.md §4.2 in lpdfio/lpdf), so pinning
+      # lands with the core release that carries it (Lpdf-devcycle.md §4.2 in lpdfdev/lpdf), so pinning
       # to the last final release fails the build for the whole window. release.yml and rc.yml stay
       # pinned to the tag they ship.
       - name: Download lpdf-wasi.wasm
@@ -37,17 +37,17 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p src/resources
-          CORE_TAG=$(gh api repos/lpdfio/lpdf/releases \
+          CORE_TAG=$(gh api repos/lpdfdev/lpdf/releases \
             --jq 'map(select(.draft | not))[0].tag_name // empty')
           if [ -z "$CORE_TAG" ]; then
-            echo "::error::No published release in lpdfio/lpdf to build against."
+            echo "::error::No published release in lpdfdev/lpdf to build against."
             exit 1
           fi
           echo "Resolved core tag: $CORE_TAG"
           DOWNLOADED=""
           for attempt in 1 2 3; do
             gh release download "$CORE_TAG" \
-              --repo lpdfio/lpdf \
+              --repo lpdfdev/lpdf \
               --pattern "lpdf-wasi.wasm" \
               --pattern "THIRD_PARTY_LICENSES_ENGINE.txt" \
               --dir src/resources \
@@ -84,7 +84,7 @@ jobs:
         run: |
           git clone --depth 1 --filter=blob:none --sparse \
             --branch "$EFFECTIVE_CORE_TAG" \
-            https://github.com/lpdfio/lpdf.git _schema
+            https://github.com/lpdfdev/lpdf.git _schema
           git -C _schema sparse-checkout set schema scripts
           node _schema/scripts/gen-sdk-api.mjs --check --sdk python=.
           node _schema/scripts/check-sdk-parity.mjs --sdk python=.
@@ -95,7 +95,7 @@ jobs:
         run: |
           git clone --depth 1 --filter=blob:none --sparse \
             --branch "$EFFECTIVE_CORE_TAG" \
-            https://github.com/lpdfio/lpdf.git _core
+            https://github.com/lpdfdev/lpdf.git _core
           git -C _core sparse-checkout set test/fixtures test/snapshots test/assets
           mkdir -p test/fixtures test/snapshots test/assets
           cp -r _core/test/fixtures/. test/fixtures/
@@ -117,7 +117,7 @@ jobs:
           DOWNLOADED=""
           for attempt in 1 2 3; do
             gh release download "$EFFECTIVE_CORE_TAG" \
-              --repo lpdfio/lpdf \
+              --repo lpdfdev/lpdf \
               --pattern "lpdf.js" \
               --pattern "lpdf_bg.wasm" \
               --dir _engine \
@@ -131,7 +131,7 @@ jobs:
           fi
           git clone --depth 1 --filter=blob:none --sparse \
             --branch "$EFFECTIVE_CORE_TAG" \
-            https://github.com/lpdfio/lpdf.git _check
+            https://github.com/lpdfdev/lpdf.git _check
           git -C _check sparse-checkout set scripts test
           node _check/scripts/check-codegen-sdk.mjs --sdk python=. --engine _engine
           rm -rf _check _engine

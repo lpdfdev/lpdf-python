@@ -1,0 +1,41 @@
+name: Publish the lpdfio-lpdf stub
+run-name: "Stub of lpdfio-lpdf, which depends on lpdf"
+
+# Run once, by hand, after lpdf is on PyPI, then delete this workflow and the stub/ folder. It publishes
+# stub/ as lpdfio-lpdf 0.41.1: a project with no code that depends on lpdf, so that
+# `pip install -U lpdfio-lpdf` installs the new package. PYPI_API_TOKEN is an account-wide token,
+# which reaches the old project. The environment `release` waits for the user's approval.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    environment: release
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - name: Install the build tools
+        run: pip install build twine
+
+      - name: Build the stub
+        working-directory: stub
+        run: python -m build
+
+      - name: Check the stub
+        working-directory: stub
+        run: twine check dist/*
+
+      - name: Publish to PyPI
+        working-directory: stub
+        env:
+          TWINE_USERNAME: __token__
+          TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
+        run: twine upload --skip-existing dist/*

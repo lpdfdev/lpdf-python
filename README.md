@@ -1,13 +1,13 @@
-<img src="https://raw.githubusercontent.com/lpdfio/lpdf-python/main/lpdf-mark.svg" height="48" alt="Lpdf - PDF as Code" />
+<img src="https://raw.githubusercontent.com/lpdfdev/lpdf-python/main/lpdf-mark.svg" height="48" alt="Lpdf - PDF as Code" />
 
-[Lpdf](https://lpdf.io?utm_campaign=sdk-python&utm_medium=referral&utm_source=readme) Python SDK: render PDF documents from XML or from code.
+[Lpdf](https://lpdf.dev?utm_campaign=sdk-python&utm_medium=referral&utm_source=readme) Python SDK: render PDF documents from XML or from code.
 
 With data binding, PDF/A, PDF/UA, PDF/X and Factur-X / ZUGFeRD.
 
 ## Installation
 
 ```bash
-pip install lpdfio-lpdf
+pip install lpdf
 ```
 
 ## Usage
@@ -46,12 +46,12 @@ pdf = engine.render(doc)
 
 ## Docs
 
-[lpdf.io/docs](https://lpdf.io/docs/install/?sdk=python&utm_campaign=sdk-python&utm_medium=referral&utm_source=readme)
+[lpdf.dev/docs](https://lpdf.dev/docs/install/?sdk=python&utm_campaign=sdk-python&utm_medium=referral&utm_source=readme)
 
 ## Issues
 
-Report bugs and request features at [github.com/lpdfio/lpdf/issues](https://github.com/lpdfio/lpdf/issues), the one tracker for the engine, the SDKs and the VS Code extension. Pull requests are not accepted.
+Report bugs and request features at [github.com/lpdfdev/lpdf/issues](https://github.com/lpdfdev/lpdf/issues), the one tracker for the engine, the SDKs and the VS Code extension. Pull requests are not accepted.
 
 ---
 
-Licensed under the Lpdf License. See [LICENSE](https://github.com/lpdfio/lpdf-python/blob/main/LICENSE) for full terms.
+Licensed under the Lpdf License. See [LICENSE](https://github.com/lpdfdev/lpdf-python/blob/main/LICENSE) for full terms.

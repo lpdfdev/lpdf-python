@@ -1,5 +1,5 @@
 [project]
-name = "lpdfio-lpdf"
+name = "lpdf"
 version = "0.0.0"
 description = "Lpdf Python SDK: render PDF documents from XML or from code. With data binding, PDF/A, PDF/UA, PDF/X and Factur-X / ZUGFeRD."
 readme = "README.md"
@@ -7,7 +7,7 @@ requires-python = ">=3.11"
 # The engine runs inside Python on the wasmtime package. No upper bound: the weekly CI run tests the newest.
 dependencies = ["wasmtime>=50"]
 license = {file = "LICENSE"}
-authors = [{name = "lpdf.io", email = "support@lpdf.io"}]
+authors = [{name = "lpdf.dev", email = "support@lpdf.dev"}]
 keywords = ["pdf", "wasm", "xml", "document", "Factur-X", "ZUGFeRD"]
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -17,10 +17,10 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://lpdf.io"
-Repository = "https://github.com/lpdfio/lpdf-python"
-Issues = "https://github.com/lpdfio/lpdf/issues"
-Changelog = "https://github.com/lpdfio/lpdf/releases"
+Homepage = "https://lpdf.dev"
+Repository = "https://github.com/lpdfdev/lpdf-python"
+Issues = "https://github.com/lpdfdev/lpdf/issues"
+Changelog = "https://github.com/lpdfdev/lpdf/releases"
 
 [build-system]
 requires = ["hatchling"]

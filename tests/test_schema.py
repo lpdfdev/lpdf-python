@@ -97,14 +97,14 @@ def test_text_align_and_bold_use_the_schema_names():
 
 
 def test_link_and_span_carry_href():
-    assert L.link(LinkAttr(href="https://lpdf.io")).to_dict()["attrs"] == {"href": "https://lpdf.io"}
-    assert L.span(SpanAttr(href="https://lpdf.io"), ["x"]).to_dict()["attrs"] == {"href": "https://lpdf.io"}
+    assert L.link(LinkAttr(href="https://lpdf.dev")).to_dict()["attrs"] == {"href": "https://lpdf.dev"}
+    assert L.span(SpanAttr(href="https://lpdf.dev"), ["x"]).to_dict()["attrs"] == {"href": "https://lpdf.dev"}
 
 
 def test_field_carries_its_type_and_name_as_attributes():
-    node = L.field(FieldAttr(type="text", name="email", max_len=40, action_url="https://lpdf.io"))
+    node = L.field(FieldAttr(type="text", name="email", max_len=40, action_url="https://lpdf.dev"))
     assert node.to_dict()["attrs"] == {
-        "type": "text", "name": "email", "max-len": 40, "action-url": "https://lpdf.io",
+        "type": "text", "name": "email", "max-len": 40, "action-url": "https://lpdf.dev",
     }
 
 
@@ -233,7 +233,7 @@ def _built_document():
                 L.column(ColumnAttr(gap="12pt"), [
                     L.text(TextAttr(align="right", bold=True), ["Title"]),
                     L.text(NoAttr, ["Body ", L.span(SpanAttr(bold=True), ["bold"]), " text"]),
-                    L.link(LinkAttr(href="https://lpdf.io"), [L.text(NoAttr, ["link"])]),
+                    L.link(LinkAttr(href="https://lpdf.dev"), [L.text(NoAttr, ["link"])]),
                 ]),
             ]),
             L.layer(LayerAttr(page="each"), [
