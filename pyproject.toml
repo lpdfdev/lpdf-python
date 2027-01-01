@@ -1,5 +1,5 @@
 [project]
-name = "lpdf"
+name = "lpdfdev-lpdf"
 version = "0.0.0"
 description = "Lpdf Python SDK: render PDF documents from XML or from code. With data binding, PDF/A, PDF/UA, PDF/X and Factur-X / ZUGFeRD."
 readme = "README.md"

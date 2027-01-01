@@ -1,11 +1,11 @@
 [project]
 name = "lpdfio-lpdf"
 version = "0.41.1"
-description = "Moved to lpdf: this project has no code and installs the lpdf package."
+description = "Moved to lpdfdev-lpdf: this project has no code and installs the lpdfdev-lpdf package."
 readme = "README.md"
 requires-python = ">=3.11"
-# The package that replaced this one. 0.42.0 is the first under the new name.
-dependencies = ["lpdf>=0.42.0"]
+# The package that replaced this one. 0.42.1 is the first under the new name.
+dependencies = ["lpdfdev-lpdf>=0.42.1"]
 authors = [{name = "lpdf.dev", email = "support@lpdf.dev"}]
 classifiers = [
   "Development Status :: 7 - Inactive",
