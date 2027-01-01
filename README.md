@@ -7,7 +7,7 @@ With data binding, PDF/A, PDF/UA, PDF/X and Factur-X / ZUGFeRD.
 ## Installation
 
 ```bash
-pip install lpdf
+pip install lpdfdev-lpdf
 ```
 
 ## Usage
