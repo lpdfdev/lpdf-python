@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.42.1 — 2027-01-01
+### Python
+- **Breaking:** `lpdfio-lpdf` is now `lpdfdev-lpdf`. Run `pip install lpdfdev-lpdf`. The module is still `lpdf`, so only the requirement changes. Version 0.42.1 is the first under the new name
+- It runs Lpdf 0.42.0. The attribution link of a PDF rendered without a license key points to lpdf.dev, and the PDF's producer reads `Lpdf (lpdf.dev)`. A PDF rendered by 0.42.1 differs from one rendered by 0.41.0 in those two places, and in the XMP metadata of PDF/A, PDF/UA, PDF/X and Factur-X files, which repeats the producer, so a test that compares a PDF's bytes with an earlier render needs a new baseline
+
+### License
+- Lpdf is now under the [Lpdf License of 2026-12-31](https://lpdf.dev/license/2026-12-31/). It names lpdf.dev and its addresses, and says that a person who agrees to the License for an organization represents that they have the authority to bind it, and that "you" is then that organization
+
 ## v0.41.0 (core) — 2026-12-29
 ### Agent skill
 - An agent skill teaches AI coding agents, such as Claude Code, Codex, Cursor and GitHub Copilot, to write Lpdf documents: the agent writes the XML, renders it, looks at every page of the PDF and fixes what it finds, then renders the document from the app with the SDK of its language. It installs from [lpdfio/lpdf-skills](https://github.com/lpdfio/lpdf-skills) with `gh skill install lpdfio/lpdf-skills lpdf` or `npx skills add lpdfio/lpdf-skills --skill lpdf`, and each release sends it there
